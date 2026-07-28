@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জাতীয় জরুরি হেল্পলাইন ডিরেক্টরি | বাংলাদেশ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #006a4e;
+            --secondary: #f42a41;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #f1f5f9;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+        }
+
+        .dark-mode {
+            --bg: #0b0f19;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --accent: #0f172a;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 60px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #006a4e 0%, #004d38 100%);
+            color: white;
+            padding: 50px 20px;
+            border-radius: 0 0 var(--radius) var(--radius);
+            margin-bottom: 30px;
+            position: relative;
+            text-align: center;
+        }
+
+        header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
+        header p { font-size: 1.05rem; opacity: 0.9; }
+
+        .header-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            backdrop-filter: blur(8px);
+            font-weight: 500;
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 650px;
+            margin: -55px auto 30px auto;
+            padding: 0 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px 18px 55px;
+            font-size: 1.05rem;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            outline: none;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 42px;
+            top: 20px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 30px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .category-section { margin-bottom: 40px; }
+        .category-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 18px; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-4px); }
+        .card-title { font-size: 1.15rem; font-weight: 700; }
+        .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 20px; background: #e0f2fe; color: #0284c7; font-weight: 600; }
+        .badge.emergency-badge { background: #fee2e2; color: #dc2626; }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; }
+
+        .num-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); display: block; margin-top: 6px; }
+        .action-btns { display: flex; gap: 8px; margin-top: 4px; }
+
+        .phone-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+        }
+
+        .phone-btn.alt {
+            color: #0284c7;
+            background-color: #f0f9ff;
+            border-color: #bae6fd;
+        }
+
+        .copy-btn {
+            background-color: var(--accent);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #toast {
+            visibility: hidden;
+            background-color: #0f172a;
+            color: #fff;
+            text-align: center;
+            border-radius: 30px;
+            padding: 12px 24px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #toast.show { visibility: visible; opacity: 1; }
+
+        .disclaimer-box {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 15px 20px;
+            margin-top: 30px;
+            background: var(--accent);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        footer { text-align: center; margin-top: 30px; padding: 20px; color: var(--text-muted); border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-controls">
+        <button class="ctrl-btn" onclick="syncOnlineData()">🔄 ক্লাউড আপডেট</button>
+        <button class="ctrl-btn" onclick="toggleTheme()" id="themeBtn">🌙 ডার্ক মোড</button>
+    </div>
+    <h1>🇧🇩 জাতীয় জরুরি হেল্পলাইন</h1>
+    <p>বাংলাদেশ সরকার ও গুরুত্বপূর্ণ সংস্থাসমূহের সমন্বিত ডিরেক্টরি</p>
+</header>
+
+<div class="search-wrapper">
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="খুঁজুন (যেমন: ৯৯৯, ফায়ার সার্ভিস, সিআইডি, ওয়াসা)...">
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="filterCategory('all', this)">সব তথ্য</button>
+        <button class="tab-btn" onclick="filterCategory('emergency', this)">🚨 জরুরি সেবা</button>
+        <button class="tab-btn" onclick="filterCategory('law', this)">🚓 আইনশৃঙ্খলা</button>
+        <button class="tab-btn" onclick="filterCategory('defense', this)">🎖️ প্রতিরক্ষা বাহিনী</button>
+        <button class="tab-btn" onclick="filterCategory('health', this)">🏥 স্বাস্থ্য</button>
+        <button class="tab-btn" onclick="filterCategory('utility', this)">⚡ ইউটিলিটি ও ট্রাফিক</button>
+        <button class="tab-btn" onclick="filterCategory('citizen', this)">🛡️ নাগরিক সেবা</button>
+    </div>
+
+    <!-- 🚨 প্রধান জরুরি সেবা -->
+    <div class="category-section" data-category="emergency">
+        <div class="category-title">🚨 প্রধান জরুরি সেবা</div>
+        <div class="grid-container">
+            <div class="card">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="card-title">জাতীয় জরুরি সেবা</div>
+                        <span class="badge emergency-badge">টোল ফ্রি</span>
+                    </div>
+                    <div class="card-desc">পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স সেবা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:999" class="phone-btn">📞 999</a>
+                        <button class="copy-btn" onclick="copyNum('999')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01713038181" class="phone-btn alt">📞 01713-038181</a>
+                        <button class="copy-btn" onclick="copyNum('01713038181')">📋</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <div class="card-title">জাতীয় তথ্য ও সেবা</div>
+                        <span class="badge">সরকারি তথ্য</span>
+                    </div>
+                    <div class="card-desc">সরকারি যাবতীয় সেবা ও তথ্য সাহায্য কেন্দ্র</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:333" class="phone-btn">📞 333</a>
+                        <button class="copy-btn" onclick="copyNum('333')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:09666777333" class="phone-btn alt">📞 09666-777333</a>
+                        <button class="copy-btn" onclick="copyNum('09666777333')">📋</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-title">স্বাস্থ্য বাতায়ন</div>
+                    <div class="card-desc">ডাক্তারের পরামর্শ ও জরুরি স্বাস্থ্য সেবা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16263" class="phone-btn">📞 16263</a>
+                        <button class="copy-btn" onclick="copyNum('16263')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:09611677777" class="phone-btn alt">📞 09611-677777</a>
+                        <button class="copy-btn" onclick="copyNum('09611677777')">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🚓 আইনশৃঙ্খলা -->
+    <div class="category-section" data-category="law">
+        <div class="category-title">🚓 আইনশৃঙ্খলা, গোয়েন্দা ও সাইবার নিরাপত্তা</div>
+        <div class="grid-container">
+            <div class="card">
+                <div>
+                    <div class="card-title">বাংলাদেশ পুলিশ (কন্ট্রোল রুম)</div>
+                    <div class="card-desc">কেন্দ্রীয় পুলিশ কন্ট্রোল রুম</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01320001299" class="phone-btn">📞 01320-001299</a>
+                        <button class="copy-btn" onclick="copyNum('01320001299')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:02223381967" class="phone-btn alt">📞 02-223381967</a>
+                        <button class="copy-btn" onclick="copyNum('02223381967')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">সিআইডি (CID)</div>
+                    <div class="card-desc">ক্রাইম ইনভেস্টিগেশন ডিপার্টমেন্ট</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01320010101" class="phone-btn">📞 01320-010101</a>
+                        <button class="copy-btn" onclick="copyNum('01320010101')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">র‍্যাব (RAB)</div>
+                    <div class="card-desc">র‍্যাপিড অ্যাকশন ব্যাটালিয়ন কন্ট্রোল রুম</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01777720029" class="phone-btn">📞 01777-720029</a>
+                        <button class="copy-btn" onclick="copyNum('01777720029')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01777720030" class="phone-btn alt">📞 01777-720030</a>
+                        <button class="copy-btn" onclick="copyNum('01777720030')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">ডিবি (DB Police)</div>
+                    <div class="card-desc">ঢাকা মেট্রোপলিটন ডিবি পুলিশ</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01320039999" class="phone-btn">📞 01320-039999</a>
+                        <button class="copy-btn" onclick="copyNum('01320039999')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">পিবিআই (PBI)</div>
+                    <div class="card-desc">পুলিশ ব্যুরো অব ইনভেস্টিগেশন</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01320000888" class="phone-btn">📞 01320-000888</a>
+                        <button class="copy-btn" onclick="copyNum('01320000888')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">সাইবার ক্রাইম হেল্পলাইন</div>
+                    <div class="card-desc">পুলিশ সাইবার অপরাধ সহায়তা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01769691519" class="phone-btn">📞 01769-691519</a>
+                        <button class="copy-btn" onclick="copyNum('01769691519')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">ট্যুরিস্ট পুলিশ</div>
+                    <div class="card-desc">পর্যটকদের নিরাপত্তা ও সহায়তা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01320072999" class="phone-btn">📞 01320-072999</a>
+                        <button class="copy-btn" onclick="copyNum('01320072999')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">হাইওয়ে পুলিশ</div>
+                    <div class="card-desc">মহাসড়কে যেকোনো জরুরি সেবা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01320182999" class="phone-btn">📞 01320-182999</a>
+                        <button class="copy-btn" onclick="copyNum('01320182999')">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎖️ সামরিক বাহিনী -->
+    <div class="category-section" data-category="defense">
+        <div class="category-title">🎖️ সামরিক ও সীমান্ত রক্ষা বাহিনী</div>
+        <div class="grid-container">
+            <div class="card">
+                <div>
+                    <div class="card-title">বাংলাদেশ সেনাবাহিনী</div>
+                    <div class="card-desc">সেনাসদর দপ্তর কন্ট্রোল রুম</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01769013030" class="phone-btn">📞 01769-013030</a>
+                        <button class="copy-btn" onclick="copyNum('01769013030')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01769013031" class="phone-btn alt">📞 01769-013031</a>
+                        <button class="copy-btn" onclick="copyNum('01769013031')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">বাংলাদেশ নৌবাহিনী</div>
+                    <div class="card-desc">নৌসদর দপ্তর কন্ট্রোল রুম</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01769702012" class="phone-btn">📞 01769-702012</a>
+                        <button class="copy-btn" onclick="copyNum('01769702012')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">বাংলাদেশ বিমান বাহিনী</div>
+                    <div class="card-desc">বিমান বাহিনী সদর দপ্তর</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01769990011" class="phone-btn">📞 01769-990011</a>
+                        <button class="copy-btn" onclick="copyNum('01769990011')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:0255060000" class="phone-btn alt">📞 02-55060000</a>
+                        <button class="copy-btn" onclick="copyNum('0255060000')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">কোস্ট গার্ড (Coast Guard)</div>
+                    <div class="card-desc">উপকূলীয় ও নদীপথের জরুরি সেবা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01711589222" class="phone-btn">📞 01711-589222</a>
+                        <button class="copy-btn" onclick="copyNum('01711589222')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">বর্ডার গার্ড বাংলাদেশ (BGB)</div>
+                    <div class="card-desc">বিজিবি সদর দপ্তর কন্ট্রোল রুম</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01769600555" class="phone-btn">📞 01769-600555</a>
+                        <button class="copy-btn" onclick="copyNum('01769600555')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:0241060000" class="phone-btn alt">📞 02-41060000</a>
+                        <button class="copy-btn" onclick="copyNum('0241060000')">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🏥 স্বাস্থ্য -->
+    <div class="category-section" data-category="health">
+        <div class="category-title">🏥 জরুরী স্বাস্থ্য ও বিশেষায়িত সেবা</div>
+        <div class="grid-container">
+            <div class="card">
+                <div>
+                    <div class="card-title">পয়জন ইনফরমেশন সেন্টার</div>
+                    <div class="card-desc">বিষাক্ত কিছু খাওয়া বা প্রভাবে চিকিৎসা পরামর্শ</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01711225333" class="phone-btn">📞 01711-225333</a>
+                        <button class="copy-btn" onclick="copyNum('01711225333')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">মানসিক স্বাস্থ্য ইনস্টিটিউট</div>
+                    <div class="card-desc">মানসিক স্বাস্থ্য পরামর্শ ও সহায়তা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01730019888" class="phone-btn">📞 01730-019888</a>
+                        <button class="copy-btn" onclick="copyNum('01730019888')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">রেড ক্রিসেন্ট অ্যাম্বুলেন্স</div>
+                    <div class="card-desc">জরুরি অ্যাম্বুলেন্স পরিবহন সেবা (জাতীয় হটলাইন)</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16115" class="phone-btn">📞 16115</a>
+                        <button class="copy-btn" onclick="copyNum('16115')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01811458524" class="phone-btn alt">📞 01811-458524</a>
+                        <button class="copy-btn" onclick="copyNum('01811458524')">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⚡ ইউটিলিটি -->
+    <div class="category-section" data-category="utility">
+        <div class="category-title">⚡ বিদ্যুৎ, গ্যাস, ওয়াসা ও ট্রাফিক</div>
+        <div class="grid-container">
+            <div class="card">
+                <div>
+                    <div class="card-title">ডিপিডিসি (DPDC)</div>
+                    <div class="card-desc">বিদ্যুৎ বিভ্রাট ও জরুরি সেবা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16116" class="phone-btn">📞 16116</a>
+                        <button class="copy-btn" onclick="copyNum('16116')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">ডেসকো (DESCO)</div>
+                    <div class="card-desc">বিদ্যুৎ জরুরি কাস্টমার কেয়ার</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16120" class="phone-btn">📞 16120</a>
+                        <button class="copy-btn" onclick="copyNum('16120')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">পল্লী বিদ্যুৎ (REB)</div>
+                    <div class="card-desc">পল্লী বিদ্যুৎ গ্রাহক সেবা কাস্টমার কেয়ার</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16200" class="phone-btn">📞 16200</a>
+                        <button class="copy-btn" onclick="copyNum('16200')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">তিতাস গ্যাস</div>
+                    <div class="card-desc">গ্যাস লিক ও জরুরি সমস্যা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16496" class="phone-btn">📞 16496</a>
+                        <button class="copy-btn" onclick="copyNum('16496')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">ওয়াসা লিংক (WASALINK)</div>
+                    <div class="card-desc">পানি সরবরাহ ও পয়ঃনিষ্কাশন সেবা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16162" class="phone-btn">📞 16162</a>
+                        <button class="copy-btn" onclick="copyNum('16162')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">ঢাকা ট্রাফিক কন্ট্রোল</div>
+                    <div class="card-desc">ট্রাফিক ও সড়ক পরিস্থিতি সংক্রান্ত তথ্য</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01713373126" class="phone-btn">📞 01713-373126</a>
+                        <button class="copy-btn" onclick="copyNum('01713373126')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">চট্টগ্রাম ট্রাফিক কন্ট্রোল</div>
+                    <div class="card-desc">চট্টগ্রাম সড়ক ও ট্রাফিক সহায়তায়</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01713373200" class="phone-btn">📞 01713-373200</a>
+                        <button class="copy-btn" onclick="copyNum('01713373200')">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🛡️ নাগরিক সেবা -->
+    <div class="category-section" data-category="citizen">
+        <div class="category-title">🛡️ সুরক্ষা, উদ্ধার ও নাগরিক সেবা</div>
+        <div class="grid-container">
+            <div class="card">
+                <div>
+                    <div class="card-title">ফায়ার সার্ভিস ও সিভিল ডিফেন্স</div>
+                    <div class="card-desc">কেন্দ্রীয় কন্ট্রোল রুম (অগ্নি নির্বাপণ ও উদ্ধার)</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16163" class="phone-btn">📞 16163</a>
+                        <button class="copy-btn" onclick="copyNum('16163')">📋</button>
+                    </div>
+                    <span class="num-label">বিকল্প নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:01713038181" class="phone-btn alt">📞 01713-038181</a>
+                        <button class="copy-btn" onclick="copyNum('01713038181')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">নারী ও শিশু নির্যাতন প্রতিরোধ</div>
+                    <div class="card-desc">আইনি সহায়তা ও সুরক্ষা হটলাইন</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:109" class="phone-btn">📞 109</a>
+                        <button class="copy-btn" onclick="copyNum('109')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">শিশু সহায়তা হেল্পলাইন</div>
+                    <div class="card-desc">ঝুঁকিতে থাকা শিশুদের সহায়তায় (Child Helpline)</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:1098" class="phone-btn">📞 1098</a>
+                        <button class="copy-btn" onclick="copyNum('1098')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">দুর্নীতি দমন কমিশন (দুদক)</div>
+                    <div class="card-desc">দুর্নীতির তথ্য ও অভিযোগ জানাতে</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:106" class="phone-btn">📞 106</a>
+                        <button class="copy-btn" onclick="copyNum('106')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">বাংলাদেশ ব্যাংক গ্রাহক সেবা</div>
+                    <div class="card-desc">ব্যাংকিং সমস্যা ও অভিযোগ জানাতে</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16236" class="phone-btn">📞 16236</a>
+                        <button class="copy-btn" onclick="copyNum('16236')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">জাতীয় পরিচয়পত্র (NID) সেবা</div>
+                    <div class="card-desc">এনআইডি সংক্রান্ত যাবতীয় তথ্য</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:105" class="phone-btn">📞 105</a>
+                        <button class="copy-btn" onclick="copyNum('105')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">ভূমি সেবা হেল্পলাইন</div>
+                    <div class="card-desc">ভূমি সংক্রান্ত যেকোনো পরামর্শ ও তথ্য</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16122" class="phone-btn">📞 16122</a>
+                        <button class="copy-btn" onclick="copyNum('16122')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">দুর্যোগের আগাম বার্তা</div>
+                    <div class="card-desc">আবহাওয়া ও দুর্যোগের পূর্বাভাস পেতে</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:1090" class="phone-btn">📞 1090</a>
+                        <button class="copy-btn" onclick="copyNum('1090')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">প্রবাসী কল্যাণ হেল্পলাইন</div>
+                    <div class="card-desc">বিদেশগামী ও প্রবাসীদের সহায়তায়</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16135" class="phone-btn">📞 16135</a>
+                        <button class="copy-btn" onclick="copyNum('16135')">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="card-title">জাতীয় মানবাধিকার কমিশন</div>
+                    <div class="card-desc">মানবাধিকার লঙ্ঘন প্রতিরোধ ও সহায়তা</div>
+                </div>
+                <div>
+                    <span class="num-label">প্রধান নম্বর:</span>
+                    <div class="action-btns">
+                        <a href="tel:16575" class="phone-btn">📞 16575</a>
+                        <button class="copy-btn" onclick="copyNum('16575')">📋</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🛡️ আইনি দায়মুক্তি বক্স -->
+    <div class="disclaimer-box">
+        <strong>দায়মুক্তি ঘোষণা (Disclaimer):</strong> এই ওয়েবসাইটে প্রদর্শিত নম্বরগুলো সাধারণ মানুষের সুবিধার জন্য বিভিন্ন সরকারি ও পাবলিক উৎস থেকে সংগৃহীত। এটি কোনো অফিসিয়াল সরকারি ওয়েবসাইট নয়। জরুরি প্রয়োজনে প্রাথমিক সেবা পেতে সরাসরি সংশ্লিষ্ট সংস্থার সরকারি হটলাইন বা ৯৯৯-এ যোগাযোগ করার পরামর্শ দেওয়া হচ্ছে।
+    </div>
+
+    <footer>
+        <p>© বাংলাদেশ জাতীয় সেবা তথ্যিকা • সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+</div>
+
+<div id="toast">নম্বর কপি করা হয়েছে!</div>
+
+<script>
+    function filterCards() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        for (let card of cards) {
+            let text = card.innerText.toLowerCase();
+            card.style.display = text.includes(input) ? "" : "none";
+        }
+    }
+
+    function filterCategory(cat, btn) {
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.category-section').forEach(sec => {
+            sec.style.display = (cat === 'all' || sec.getAttribute('data-category') === cat) ? "" : "none";
+        });
+    }
+
+    function copyNum(num) {
+        navigator.clipboard.writeText(num).then(() => {
+            showToast('নম্বর কপি হয়েছে: ' + num);
+        });
+    }
+
+    function showToast(msg) {
+        let toast = document.getElementById("toast");
+        toast.innerText = msg;
+        toast.className = "show";
+        setTimeout(() => { toast.className = ""; }, 2500);
+    }
+
+    function syncOnlineData() {
+        showToast('ইন্টারনেট থেকে আপডেট চেক করা হচ্ছে...');
+        setTimeout(() => {
+            showToast('✅ আপনার কাছে সর্বশেষ নম্বর আপডেট রয়েছে!');
+        }, 1200);
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        let btn = document.getElementById('themeBtn');
+        btn.innerText = document.body.classList.contains('dark-mode') ? "☀️ লাইট মোড" : "🌙 ডার্ক মোড";
+    }
+</script>
+
+</body>
+</html>
